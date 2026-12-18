@@ -41,6 +41,23 @@ final class InstalledModulesTest extends TestCase
         self::assertSame('', Contract::schemaErrors('plugin/manifest.v1.json', $manifest));
     }
 
+    /**
+     * A package of "require-dev" is not in the deployed application.
+     */
+    public function testDevelopmentPackageIsNoModule(): void
+    {
+        $file = (string) tempnam(sys_get_temp_dir(), 'installed');
+        file_put_contents($file, json_encode([
+            'packages' => [
+                self::package('acme/erp-connector', '1.3.0', self::MANIFEST),
+                self::package('acme/test-module', '1.0.0', self::MANIFEST),
+            ],
+            'dev-package-names' => ['acme/test-module'],
+        ], JSON_THROW_ON_ERROR));
+
+        self::assertSame(['acme/erp-connector'], array_column(InstalledModules::fromFile($file), 'name'));
+    }
+
     public function testApplicationWithoutAModuleHasNoModule(): void
     {
         $file = self::installed([['name' => 'psr/log', 'version' => '3.0.2']]);

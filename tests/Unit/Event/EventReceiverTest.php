@@ -179,6 +179,24 @@ final class EventReceiverTest extends TestCase
         self::assertSame([], $receiver->handled);
     }
 
+    /**
+     * A handler can end the transaction (a lost connection, a statement with an implicit commit). The
+     * caller must see the failure of the handler, not a second error of the rollback.
+     */
+    public function testFailureOfAHandlerThatEndedTheTransactionReachesTheCaller(): void
+    {
+        $receiver = new Receiver();
+        $store = new PdoProcessedEvents($receiver->database);
+
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('The handler failed.');
+
+        $store->once(Receiver::MODULE, 'event-1', static function () use ($receiver): void {
+            $receiver->database->rollBack();
+            throw new RuntimeException('The handler failed.');
+        });
+    }
+
     public function testPathOfAModuleIsTheSameForTheRegistrationAndTheEndpoint(): void
     {
         self::assertSame('/platform/events/acme/erp-connector', EventEndpoint::pathOf('acme/erp-connector'));

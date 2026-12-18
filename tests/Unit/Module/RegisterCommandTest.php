@@ -64,7 +64,7 @@ final class RegisterCommandTest extends TestCase
         $exitCode = $command->execute(['installed' => $this->installed('1.4.0')]);
 
         self::assertSame(1, $exitCode);
-        self::assertStringContainsString('acme/erp-connector: version differs', $command->getDisplay());
+        self::assertStringContainsString('acme/erp-connector: differs', $command->getDisplay());
         self::assertStringContainsString('version 1.3.0', $command->getDisplay());
     }
 

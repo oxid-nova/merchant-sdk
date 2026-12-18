@@ -11,6 +11,7 @@ use OxidNova\MerchantSdk\Tests\Support\Contract;
 use OxidNova\MerchantSdk\Tests\Support\FakePlatform;
 use OxidNova\MerchantSdk\Tests\Support\Fixtures;
 use OxidNova\MerchantSdk\Tests\Support\Sdk;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -72,9 +73,34 @@ final class RegisterModulesTest extends TestCase
 
         $results = (new Registrar(Sdk::client($platform)->plugins(), self::BASE_URL))->register([$module]);
 
-        self::assertSame([['acme/erp-connector', Outcome::VersionDiffers]], self::outcomes($results));
+        self::assertSame([['acme/erp-connector', Outcome::Differs]], self::outcomes($results));
         self::assertSame('1.2.0', $results[0]->registeredVersion);
         self::assertCount(1, $platform->requests);
+    }
+
+    /**
+     * A deployment that changed the address of the application must not look like "nothing to do": the
+     * platform would send the events to the old address.
+     */
+    #[DataProvider('otherRegistrations')]
+    public function testModuleThatIsRegisteredWithAnotherAddressIsReportedAndNotChanged(string $field, string $value): void
+    {
+        $platform = (new FakePlatform())->willAnswer(200, ['data' => [Fixtures::plugin([$field => $value])]]);
+        $module = new Module('acme/erp-connector', '1.3.0', ['api' => 'v1', 'events' => ['order.created@1']]);
+
+        $results = (new Registrar(Sdk::client($platform)->plugins(), self::BASE_URL))->register([$module]);
+
+        self::assertSame([['acme/erp-connector', Outcome::Differs]], self::outcomes($results));
+        self::assertCount(1, $platform->requests);
+    }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function otherRegistrations(): iterable
+    {
+        yield 'address of the application' => ['base_url', 'https://old.internal:8443'];
+        yield 'path for the events' => ['events_endpoint', '/old/events'];
     }
 
     public function testRegistryIsReadOneTimeForAllModules(): void

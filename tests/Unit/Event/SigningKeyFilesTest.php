@@ -33,5 +33,6 @@ final class SigningKeyFilesTest extends TestCase
         $keys = new SigningKeyFiles(sys_get_temp_dir());
 
         self::assertNull($keys->keyOf('../../etc/passwd'));
+        self::assertNull($keys->keyOf("acme/erp-connector\n"));
     }
 }
