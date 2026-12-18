@@ -7,13 +7,28 @@
         {
             "type": "vcs",
             "url": "https://github.com/oxid-nova/quality"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/oxid-nova/platform-contracts"
         }
     ],
     "require": {
-        "php": "^8.4"
+        "php": "^8.4",
+        "ext-pdo": "*",
+        "nyholm/psr7": "^1.8",
+        "psr/clock": "^1.0",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.1",
+        "psr/http-message": "^2.0",
+        "psr/http-server-handler": "^1.0",
+        "psr/log": "^3.0",
+        "symfony/console": "^7.4",
+        "symfony/http-client": "^7.4"
     },
     "require-dev": {
-        "oxid-nova/quality": "^1.0"
+        "oxid-nova/platform-contracts": "^1.4",
+        "oxid-nova/quality": "^1.4"
     },
     "autoload": {
         "psr-4": {
@@ -35,5 +50,8 @@
     },
     "config": {
         "sort-packages": true
-    }
+    },
+    "bin": [
+        "bin/merchant-sdk"
+    ]
 }

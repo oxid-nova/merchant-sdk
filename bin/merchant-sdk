@@ -1,0 +1,20 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use OxidNova\MerchantSdk\Module\RegisterCommand;
+use OxidNova\MerchantSdk\PlatformClient;
+use Symfony\Component\Console\Application;
+
+// The SDK is the root package (its own tests) or a package of a merchant application.
+foreach ([__DIR__ . '/../vendor/autoload.php', __DIR__ . '/../../../autoload.php'] as $autoload) {
+    if (is_file($autoload)) {
+        require $autoload;
+        break;
+    }
+}
+
+$application = new Application('merchant-sdk');
+$application->addCommand(new RegisterCommand(PlatformClient::connect(...), getenv()));
+exit($application->run());
