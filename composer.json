@@ -1,0 +1,39 @@
+{
+    "name": "oxid-nova/merchant-sdk",
+    "description": "Tier-3 SDK of the commerce platform: typed client for the public API, registration of merchant modules, event receiver.",
+    "type": "library",
+    "license": "proprietary",
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/oxid-nova/quality"
+        }
+    ],
+    "require": {
+        "php": "^8.4"
+    },
+    "require-dev": {
+        "oxid-nova/quality": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "OxidNova\\MerchantSdk\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "OxidNova\\MerchantSdk\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "phpcs": "pre-commit-check --gate=phpcs",
+        "phpstan": "pre-commit-check --gate=phpstan",
+        "phpmd": "pre-commit-check --gate=phpmd",
+        "dead-code": "pre-commit-check --gate=dead-code",
+        "boundaries": "pre-commit-check --gate=boundaries",
+        "test": "pre-commit-check --gate=unit --gate=integration"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
