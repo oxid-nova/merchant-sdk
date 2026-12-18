@@ -12,7 +12,8 @@ use OxidNova\MerchantSdk\Event\EventEndpoint;
 /**
  * Registers the merchant modules of the application as plugins of the platform. It can run at each
  * deployment: a module that the platform has with the same version is not changed. The public API has no
- * operation that changes a registered plugin, so a module with another version is reported and not changed.
+ * operation that changes a registered plugin, so a module whose version, address or path for the events
+ * differs is reported and not changed. The manifest is not compared.
  * The client needs the scope "plugins:write" (the client of the operator).
  *
  * @api The caller is the merchant application.
@@ -46,18 +47,17 @@ final readonly class Registrar
 
     private function result(Module $module, ?Plugin $registered): Result
     {
+        $eventsEndpoint = $module->hasEvents() ? EventEndpoint::pathOf($module->name) : null;
         if ($registered === null) {
-            $plugin = $this->plugins->register(new Registration(
-                $module->name,
-                $module->version,
-                $this->baseUrl,
-                $module->hasEvents() ? EventEndpoint::pathOf($module->name) : null,
-                $module->manifest,
-            ));
+            $plugin = $this->plugins->register(
+                new Registration($module->name, $module->version, $this->baseUrl, $eventsEndpoint, $module->manifest),
+            );
 
             return new Result($module->name, Outcome::Registered, $plugin->id, $plugin->version);
         }
-        $outcome = $registered->version === $module->version ? Outcome::Unchanged : Outcome::VersionDiffers;
+        $wanted = [$module->version, $this->baseUrl, $eventsEndpoint];
+        $same = $wanted === [$registered->version, $registered->baseUrl, $registered->eventsEndpoint];
+        $outcome = $same ? Outcome::Unchanged : Outcome::Differs;
 
         return new Result($module->name, $outcome, $registered->id, $registered->version);
     }

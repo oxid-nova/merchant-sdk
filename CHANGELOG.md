@@ -12,6 +12,6 @@ First release. For version `v1` of the public API (`oxid-nova/platform-contracts
   request for each token lifetime, a new token before the end and after a status 401. One more attempt for a
   `GET` call. Problem details as typed exceptions.
 - `vendor/bin/merchant-sdk platform:register`: registers each installed package with `extra.platform` as a
-  plugin; a second run changes nothing.
+  plugin; a second run changes nothing; a registration that differs is reported and not changed.
 - Event receiver `Event\EventEndpoint` (PSR-15): signature check, event envelope, handler by type and
   version, each event ID one time (`PdoProcessedEvents`, table `sdk_processed_events`).

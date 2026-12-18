@@ -6,7 +6,7 @@ namespace OxidNova\MerchantSdk\Module;
 
 /**
  * The merchant modules of the application: each installed Composer package that has "extra.platform" in
- * its composer.json (architecture document, section 9.3).
+ * its composer.json (architecture document, section 9.3). A package of "require-dev" is no module.
  *
  * @api The caller is the merchant application.
  */
@@ -23,10 +23,11 @@ final readonly class InstalledModules
         if (!is_array($installed) || !is_array($installed['packages'] ?? null)) {
             throw InvalidModule::notReadable($file);
         }
+        $development = is_array($installed['dev-package-names'] ?? null) ? $installed['dev-package-names'] : [];
         $modules = [];
         foreach ($installed['packages'] as $package) {
             $module = is_array($package) ? self::module($package) : null;
-            if ($module !== null) {
+            if ($module !== null && !in_array($module->name, $development, true)) {
                 $modules[] = $module;
             }
         }

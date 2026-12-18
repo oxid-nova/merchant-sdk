@@ -13,7 +13,7 @@ namespace OxidNova\MerchantSdk\Event;
  */
 final readonly class SigningKeyFiles implements SigningKeys
 {
-    private const string PACKAGE_NAME = '~^[a-z0-9]([_.-]?[a-z0-9]+)*/[a-z0-9]([_.-]?[a-z0-9]+)*$~';
+    private const string PACKAGE_NAME = '~^[a-z0-9]([_.-]?[a-z0-9]+)*/[a-z0-9]([_.-]?[a-z0-9]+)*\z~';
 
     public function __construct(private string $folder)
     {

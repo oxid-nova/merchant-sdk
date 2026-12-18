@@ -34,6 +34,8 @@ $client->plugins()->enable($pluginId);            // needs the scope "plugins:wr
   client builds `Auth\AccessTokens` and `Http\Transport` itself.
 - The client asks for a token at the first call, keeps it, and asks for a new one 30 seconds before its end.
   After a status 401 it asks for a new token and sends the call one more time.
+- One attempt of a call has 2 seconds (provisional). The platform waits 5 seconds for the answer to an
+  event, so a call in an event handler ends before.
 - A `GET` call is sent one more time when the platform does not answer or answers 502, 503 or 504. A call
   that changes state is never sent again for that reason.
 - A status of 400 or more is a `Problem\ApiProblem` with `status`, `title` and `detail` of the problem
@@ -69,8 +71,8 @@ vendor/bin/merchant-sdk platform:register     # reads vendor/composer/installed.
 - The command registers each module that the platform does not have (state `installed`). The operator
   enables it.
 - The command can run at each deployment. A module with the same version is `unchanged`.
-- The public API cannot change a registered plugin. A module with another version is reported as
-  `version differs`, nothing is changed, and the exit code is 1.
+- The public API cannot change a registered plugin. A module whose version, address (`MERCHANT_BASE_URL`)
+  or path for the events differs is reported as `differs`, nothing is changed, and the exit code is 1.
 - The client of the command needs the scope `plugins:write`.
 
 ## Event receiver

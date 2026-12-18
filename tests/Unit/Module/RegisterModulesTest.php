@@ -83,7 +83,7 @@ final class RegisterModulesTest extends TestCase
      * platform would send the events to the old address.
      */
     #[DataProvider('otherRegistrations')]
-    public function testModuleThatIsRegisteredWithAnotherAddressIsReportedAndNotChanged(string $field, string $value): void
+    public function testRegistrationWithAnotherAddressIsReportedAndNotChanged(string $field, string $value): void
     {
         $platform = (new FakePlatform())->willAnswer(200, ['data' => [Fixtures::plugin([$field => $value])]]);
         $module = new Module('acme/erp-connector', '1.3.0', ['api' => 'v1', 'events' => ['order.created@1']]);

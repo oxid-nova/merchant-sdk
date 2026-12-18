@@ -14,6 +14,9 @@ enum Outcome: string
     case Registered = 'registered';
     case Unchanged = 'unchanged';
 
-    /** The platform has the plugin with another version. Nothing was changed. */
-    case VersionDiffers = 'version differs';
+    /**
+     * The platform has the plugin with another version, another address of the application or another
+     * path for the events. Nothing was changed.
+     */
+    case Differs = 'differs';
 }

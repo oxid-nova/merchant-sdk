@@ -20,11 +20,11 @@ use Symfony\Component\HttpClient\Psr18Client;
  */
 final readonly class PlatformClient
 {
-    /** Seconds without a byte from the platform after which a call fails. Provisional (sprint 08). */
-    private const float IDLE_TIMEOUT = 10.0;
-
-    /** Seconds after which a call fails in each case. Provisional (sprint 08). */
-    private const float CALL_TIMEOUT = 30.0;
+    /**
+     * Seconds after which one attempt of a call fails. Provisional (sprint 08). The platform waits 5 seconds
+     * for the answer to an event: a call in an event handler, with its second attempt, must end before.
+     */
+    private const float CALL_TIMEOUT = 2.0;
 
     public function __construct(private Transport $transport)
     {
@@ -41,7 +41,7 @@ final readonly class PlatformClient
             'local_cert' => $configuration->certificate,
             'local_pk' => $configuration->key,
             'cafile' => $configuration->authority,
-            'timeout' => self::IDLE_TIMEOUT,
+            'timeout' => self::CALL_TIMEOUT,
             'max_duration' => self::CALL_TIMEOUT,
         ]), $factory, $factory);
         $tokens = new AccessTokens(

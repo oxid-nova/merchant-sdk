@@ -50,7 +50,9 @@ final readonly class PdoProcessedEvents implements ProcessedEvents
             $work();
             $this->database->commit();
         } catch (Throwable $failure) {
-            $this->database->rollBack();
+            if ($this->database->inTransaction()) {
+                $this->database->rollBack();
+            }
             if ($failure instanceof PDOException && $this->isKnown($module, $eventId, $failure)) {
                 return false;
             }

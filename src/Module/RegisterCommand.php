@@ -15,7 +15,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 
 /**
  * "platform:register": registers the merchant modules of the application as plugins of the platform.
- * The exit code is 1 when the platform has a module with another version.
+ * The exit code is 1 when the registration of a module on the platform differs.
  */
 #[AsCommand('platform:register', 'Registers the merchant modules of this application as plugins of the platform.')]
 final class RegisterCommand extends Command
@@ -54,7 +54,7 @@ final class RegisterCommand extends Command
                 $result->pluginId,
                 $result->registeredVersion,
             ));
-            $exitCode = $result->outcome === Outcome::VersionDiffers ? Command::FAILURE : $exitCode;
+            $exitCode = $result->outcome === Outcome::Differs ? Command::FAILURE : $exitCode;
         }
         if ($modules === []) {
             $output->writeln('This application has no merchant module.');
