@@ -56,6 +56,40 @@ final class Fixtures
     }
 
     /**
+     * @return array<string, mixed> a customer with each field of the contract
+     */
+    public static function customer(): array
+    {
+        $address = [
+            'first_name' => 'Ada',
+            'last_name' => 'Miller',
+            'company' => 'Acme GmbH',
+            'street' => 'Main Street 1',
+            'street_2' => 'Floor 2',
+            'postal_code' => '79098',
+            'city' => 'Freiburg',
+            'region' => 'BW',
+            'country' => 'DE',
+            'phone' => '+49 761 1234',
+            'vat_id' => 'DE123456789',
+        ];
+
+        return [
+            'id' => '0123456789abcdef0123456789abcdef',
+            'external_id' => 'ERP-7',
+            'email' => 'ada@example.com',
+            'first_name' => 'Ada',
+            'last_name' => 'Miller',
+            'company' => 'Acme GmbH',
+            'vat_id' => 'DE123456789',
+            'customer_group' => 'b2b',
+            'price_list' => 'wholesale',
+            'active' => true,
+            'addresses' => [$address, array_diff_key(['street' => 'Factory Road 5'] + $address, ['first_name' => '', 'region' => ''])],
+        ];
+    }
+
+    /**
      * @return array<string, mixed>
      */
     public static function problem(int $status, string $title): array
