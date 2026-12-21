@@ -2,7 +2,7 @@
 
 All changes of `oxid-nova/merchant-sdk` that ship. Versions follow semantic versioning.
 
-## 0.2.0 — unreleased
+## 0.2.0 — 2026-12-21
 
 For kernel 0.7.0 with the catalog module 0.1.0.
 
