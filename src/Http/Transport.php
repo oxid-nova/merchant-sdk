@@ -43,14 +43,15 @@ final readonly class Transport
      * @param string $operationId an operation of Operations::ALL
      * @param array<string, string> $parameters the values for the path
      * @param array<string, mixed>|null $body the JSON body
+     * @param array<string, string> $query the query parameters
      *
      * @return array<array-key, mixed> the JSON object of the answer; empty for an answer without a body
      */
-    public function call(string $operationId, array $parameters = [], ?array $body = null): array
+    public function call(string $operationId, array $parameters = [], ?array $body = null, array $query = []): array
     {
         [$method, , $withToken] = Operations::ALL[$operationId];
         $request = $this->requests
-            ->createRequest($method, $this->apiUrl . Operations::path($operationId, $parameters))
+            ->createRequest($method, $this->apiUrl . Operations::path($operationId, $parameters, $query))
             ->withHeader('Accept', 'application/json');
         if ($body !== null) {
             $request = $request

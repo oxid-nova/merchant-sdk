@@ -2,6 +2,14 @@
 
 All changes of `oxid-nova/merchant-sdk` that ship. Versions follow semantic versioning.
 
+## 0.2.0 — 2026-12-21
+
+For kernel 0.7.0 with the catalog module 0.1.0.
+
+- `PlatformClient::catalog()`: `product($sku)`, `products(ProductQuery)` and `categories($cursor, $limit)` for
+  the operations `getProduct`, `listProducts` and `listCategories` (scope `catalog:read`). The pages have
+  `nextCursor`; `ProductQuery::after($cursor)` makes the query of the next page.
+
 ## 0.1.0 — 2026-12-18
 
 First release. For version `v1` of the public API (`oxid-nova/platform-contracts` 1.4.0, kernel 0.5.0).

@@ -21,20 +21,24 @@ final readonly class Operations
         'uninstallPlugin' => ['DELETE', '/plugins/{pluginId}', true],
         'enablePlugin' => ['POST', '/plugins/{pluginId}/enable', true],
         'disablePlugin' => ['POST', '/plugins/{pluginId}/disable', true],
+        'listProducts' => ['GET', '/products', true],
+        'getProduct' => ['GET', '/products/{sku}', true],
+        'listCategories' => ['GET', '/categories', true],
     ];
 
     /**
      * @param array<string, string> $parameters the values for the "{name}" parts of the path
+     * @param array<string, string> $query the query parameters of the call
      *
-     * @return string the path of a call, with each value encoded
+     * @return string the path of a call with its query, with each value encoded
      */
-    public static function path(string $operationId, array $parameters): string
+    public static function path(string $operationId, array $parameters, array $query = []): string
     {
         $path = '/v1' . self::ALL[$operationId][1];
         foreach ($parameters as $name => $value) {
             $path = str_replace('{' . $name . '}', rawurlencode($value), $path);
         }
 
-        return $path;
+        return $query === [] ? $path : $path . '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
     }
 }

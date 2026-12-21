@@ -35,6 +35,28 @@ final readonly class Answer
         return $value;
     }
 
+    public function flag(string $field): bool
+    {
+        $value = $this->fields[$field] ?? null;
+
+        return is_bool($value) ? $value : throw UnexpectedAnswer::without($this->what, $field);
+    }
+
+    /**
+     * @return array<string, string> a localized text: language (BCP 47) => text; empty without the field
+     */
+    public function optionalTextMap(string $field): array
+    {
+        $texts = [];
+        foreach ($this->optionalList($field) as $language => $text) {
+            if (is_string($text)) {
+                $texts[(string) $language] = $text;
+            }
+        }
+
+        return $texts;
+    }
+
     public function optionalNumber(string $field): ?int
     {
         $value = $this->fields[$field] ?? null;
