@@ -73,6 +73,7 @@ final class Fixtures
             'phone' => '+49 761 1234',
             'vat_id' => 'DE123456789',
         ];
+        $work = array_diff_key(['street' => 'Factory Road 5'] + $address, ['first_name' => '', 'region' => '']);
 
         return [
             'id' => '0123456789abcdef0123456789abcdef',
@@ -85,7 +86,7 @@ final class Fixtures
             'customer_group' => 'b2b',
             'price_list' => 'wholesale',
             'active' => true,
-            'addresses' => [$address, array_diff_key(['street' => 'Factory Road 5'] + $address, ['first_name' => '', 'region' => ''])],
+            'addresses' => [$address, $work],
         ];
     }
 

@@ -42,6 +42,11 @@ final readonly class Answer
         return is_bool($value) ? $value : throw UnexpectedAnswer::without($this->what, $field);
     }
 
+    public function optionalFlag(string $field): ?bool
+    {
+        return ($this->fields[$field] ?? null) === null ? null : $this->flag($field);
+    }
+
     /**
      * @return array<string, string> a localized text: language (BCP 47) => text; empty without the field
      */

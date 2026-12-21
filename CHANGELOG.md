@@ -2,6 +2,13 @@
 
 All changes of `oxid-nova/merchant-sdk` that ship. Versions follow semantic versioning.
 
+## 0.3.0 — unreleased
+
+For kernel 0.8.0 with the domain modules 0.2.0.
+
+- `PlatformClient::customers()->get($id)` for the operation `getCustomer` (scope `customers:read`): `Api\Customer`
+  with `Api\CustomerProfile` and `Api\Address`. The ID is the `customer.id` of the event `customer.created`.
+
 ## 0.2.0 — 2026-12-21
 
 For kernel 0.7.0 with the catalog module 0.1.0.
