@@ -6,6 +6,7 @@ namespace OxidNova\MerchantSdk;
 
 use Nyholm\Psr7\Factory\Psr17Factory;
 use OxidNova\MerchantSdk\Api\Catalog;
+use OxidNova\MerchantSdk\Api\Customers;
 use OxidNova\MerchantSdk\Api\Health;
 use OxidNova\MerchantSdk\Api\Plugins;
 use OxidNova\MerchantSdk\Auth\AccessTokens;
@@ -65,6 +66,11 @@ final readonly class PlatformClient
     public function catalog(): Catalog
     {
         return new Catalog($this->transport);
+    }
+
+    public function customers(): Customers
+    {
+        return new Customers($this->transport);
     }
 
     /**

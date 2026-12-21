@@ -35,6 +35,8 @@ do {
     $page = $client->catalog()->products($query);    // Api\ProductPage: products, nextCursor
     $query = $page->nextCursor === null ? null : $query->after($page->nextCursor);
 } while ($query !== null);
+
+$customer = $client->customers()->get($id);          // Api\Customer; needs the scope "customers:read"
 ```
 
 - `connect()` uses `symfony/http-client` with the client certificate. An application with its own PSR-18

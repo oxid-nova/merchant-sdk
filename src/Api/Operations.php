@@ -24,6 +24,7 @@ final readonly class Operations
         'listProducts' => ['GET', '/products', true],
         'getProduct' => ['GET', '/products/{sku}', true],
         'listCategories' => ['GET', '/categories', true],
+        'getCustomer' => ['GET', '/customers/{customerId}', true],
     ];
 
     /**
