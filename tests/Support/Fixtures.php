@@ -33,6 +33,29 @@ final class Fixtures
     }
 
     /**
+     * @param array<string, mixed> $change
+     *
+     * @return array<string, mixed>
+     */
+    public static function product(array $change = []): array
+    {
+        return $change + [
+            'sku' => 'SHOE-42',
+            'parent_sku' => 'SHOE',
+            'active' => true,
+            'name' => ['de' => 'Schuh', 'en' => 'Shoe'],
+            'description' => ['en' => 'A shoe.'],
+            'categories' => ['shoes', 'sale'],
+            'attributes' => ['size' => 42, 'colors' => ['black', 'white']],
+            'media' => [['url' => 'https://media.example/shoe.jpg', 'position' => 1]],
+            'ean' => '4006381333931',
+            'weight_g' => 850,
+            'tax_class' => 'standard',
+            'updated_at' => '2026-12-20T08:30:00+00:00',
+        ];
+    }
+
+    /**
      * @return array<string, mixed>
      */
     public static function problem(int $status, string $title): array

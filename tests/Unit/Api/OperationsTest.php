@@ -15,14 +15,17 @@ use PHPUnit\Framework\TestCase;
  */
 final class OperationsTest extends TestCase
 {
-    /** The operations that the platform implements today (kernel 0.5.0). Each other one answers 501. */
+    /** The operations that the platform implements today (kernel 0.7.0 with the catalog module 0.1.0). */
     private const array IMPLEMENTED = [
         'createToken',
         'disablePlugin',
         'enablePlugin',
         'getHealth',
         'getPlugin',
+        'getProduct',
+        'listCategories',
         'listPlugins',
+        'listProducts',
         'registerPlugin',
         'uninstallPlugin',
     ];
