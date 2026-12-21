@@ -28,6 +28,13 @@ $client = PlatformClient::connect(Configuration::fromEnvironment(getenv()));
 $client->health()->isHealthy();
 $plugin = $client->plugins()->get($pluginId);     // Api\Plugin: id, name, version, state, queuedEvents
 $client->plugins()->enable($pluginId);            // needs the scope "plugins:write" (operator)
+
+$product = $client->catalog()->product('SHOE-42');   // Api\Product; needs the scope "catalog:read"
+$query = new ProductQuery(limit: 100, category: 'shoes');
+do {
+    $page = $client->catalog()->products($query);    // Api\ProductPage: products, nextCursor
+    $query = $page->nextCursor === null ? null : $query->after($page->nextCursor);
+} while ($query !== null);
 ```
 
 - `connect()` uses `symfony/http-client` with the client certificate. An application with its own PSR-18
